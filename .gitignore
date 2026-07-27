@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+data/vector_store/
+logs/
+.env*
+.DS_Store
+Thumbs.db

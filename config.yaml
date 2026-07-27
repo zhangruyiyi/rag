@@ -1,0 +1,28 @@
+embedder:
+  model: "dengcao/bge-large-zh-v1.5:latest"
+  base_url: "http://localhost:11434"
+  batch_size: 32
+
+generator:
+  model: "qwen2.5:0.5b"
+  base_url: "http://localhost:11434"
+  temperature: 0.1
+  context_window: 4096
+
+vector_store:
+  backend: "chroma"
+  persist_dir: "data/vs"
+  default_top_k: 5
+
+loader:
+  chunk_size: 512
+  overlap: 128
+  supported_extensions: [".pdf"]
+
+server:
+  host: "127.0.0.1"
+  port: 8000
+
+logging:
+  level: "INFO"
+  file: "logs/rag.log"

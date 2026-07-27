@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag"
+version = "0.1.0"
+description = "RAG-based enterprise report Q&A system"
+requires-python = ">=3.11"
+dependencies = [
+    "pdfplumber>=0.10.0",
+    "chromadb>=0.4.0",
+    "fastapi>=0.110.0",
+    "uvicorn[standard]>=0.27.0",
+    "click>=8.1.0",
+    "numpy>=1.26.0",
+    "ollama>=0.2.0",
+    "pydantic>=2.0.0",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+rag = "rag.cli.main:cli"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
